@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Aurelia ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --pink: #f8c8dc;
+      --pink-soft: #fff1f7;
+      --violet: #c9b6f2;
+      --violet-dark: #8f76c8;
+      --text: #51445f;
+      --white: rgba(255,255,255,.76);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(248,200,220,.85),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 85% 85%,
+          rgba(201,182,242,.85),
+          transparent 30%
+        ),
+        linear-gradient(135deg, #fff8fb, #f4edff);
+      overflow-x: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: .28;
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .glow.one {
+      background: var(--pink);
+      top: -80px;
+      left: -80px;
+    }
+
+    .glow.two {
+      background: var(--violet);
+      right: -90px;
+      bottom: -70px;
+      animation-delay: -3s;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: auto;
+      padding: 70px 0 55px;
+      position: relative;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: appear 1.3s ease both;
+    }
+
+    .tiny {
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--violet-dark);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 9vw, 6rem);
+      font-weight: 400;
+      line-height: .95;
+      color: #a477a1;
+      text-shadow: 0 8px 28px rgba(150,110,160,.12);
+    }
+
+    .for {
+      margin-top: 17px;
+      font-style: italic;
+      font-size: clamp(1.05rem, 3vw, 1.4rem);
+      color: #8b7895;
+    }
+
+    .heart {
+      margin-top: 35px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #d89ab8;
+      font-size: 1.5rem;
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+
+    .scroll {
+      margin-top: 55px;
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      color: #a18fa9;
+      opacity: .8;
+    }
+
+    .letter {
+      background: var(--white);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 25px 70px rgba(127,95,151,.12);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: clamp(28px, 7vw, 65px);
+      margin-bottom: 45px;
+      animation: rise 1.1s ease both;
+    }
+
+    .quote {
+      text-align: center;
+      font-size: clamp(1.2rem, 3.5vw, 1.75rem);
+      line-height: 1.65;
+      font-style: italic;
+      color: #886b9e;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(180,145,195,.22);
+    }
+
+    .quote-mark {
+      display: block;
+      font-size: 3rem;
+      color: #e0a9c7;
+      line-height: .5;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      padding-top: 35px;
+      font-size: clamp(1rem, 2.7vw, 1.18rem);
+      line-height: 2;
+      color: #5d5265;
+    }
+
+    .message p {
+      margin-bottom: 22px;
+    }
+
+    .ending {
+      text-align: center;
+      padding: 70px 15px 15px;
+      animation: appear 1.5s ease both;
+    }
+
+    .ending .line {
+      width: 55px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        var(--pink),
+        var(--violet)
+      );
+      margin: 0 auto 25px;
+    }
+
+    .made {
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #9b899f;
+    }
+
+    .signature {
+      margin-top: 12px;
+      font-size: 1.45rem;
+      font-style: italic;
+      color: #8d70a8;
+    }
+
+    .petal {
+      position: fixed;
+      width: 8px;
+      height: 12px;
+      border-radius: 70% 30% 70% 30%;
+      background: rgba(238,176,205,.42);
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    .p1 {
+      left: 12%;
+      animation-duration: 11s;
+      animation-delay: -4s;
+    }
+
+    .p2 {
+      left: 38%;
+      animation-duration: 14s;
+      animation-delay: -8s;
+    }
+
+    .p3 {
+      left: 67%;
+      animation-duration: 12s;
+      animation-delay: -2s;
+    }
+
+    .p4 {
+      left: 88%;
+      animation-duration: 15s;
+      animation-delay: -10s;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      15% {
+        transform: scale(1.18);
+      }
+
+      30% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0,0);
+      }
+
+      50% {
+        transform: translate(25px,-20px);
+      }
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: .8;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(300deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-top: 35px;
+      }
+
+      .hero {
+        min-height: 88vh;
+      }
+
+      .letter {
+        border-radius: 22px;
+      }
+
+      .message {
+        line-height: 1.85;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="petal p1"></div>
+  <div class="petal p2"></div>
+  <div class="petal p3"></div>
+  <div class="petal p4"></div>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="tiny">for my best friend</div>
+
+      <h1>
+        Zaisya Aurelia<br>
+        Panani
+      </h1>
+
+      <div class="for">
+        a little letter, just for you ♡
+      </div>
+
+      <div class="heart">♡</div>
+
+      <div class="scroll">
+        scroll slowly ↓
+      </div>
+    </section>
+
+
+    <section class="letter">
+
+      <div class="quote">
+        <span class="quote-mark">“</span>
+
+        You deserve someone who knows your worth,
+        and I am here for you through every tear.
+      </div>
+
+
+      <div class="message">
+
+        <p>
+          Dear Aurelia, my best friend.
+        </p>
+
+        <p>
+          I don’t say this often, but I genuinely feel so lucky
+          to have you in my life. In a world where people come
+          and go, your presence has been the one constant thing
+          I can always rely on.
+        </p>
+
+        <p>
+          Thank you for being the kind of friend who understands
+          me without me having to explain myself. Knowing you
+          are by my side makes everything a lot easier, and I am
+          incredibly grateful for this friendship.
+        </p>
+
+        <p>
+          I know things have been heavy for you lately, and your
+          heart has been through a lot. Seeing you hurt breaks
+          my heart too, because you deserve nothing but the best.
+        </p>
+
+        <p>
+          But please remember, boys may come and go, but I’m not
+          going anywhere. Never forget how amazing and valuable
+          you are, no matter what happens.
+        </p>
+
+        <p>
+          We will get through this together, and I’ve always got
+          your back.
+        </p>
+
+      </div>
+    </section>
+
+
+    <section class="ending">
+
+      <div class="line"></div>
+
+      <div class="made">
+        made with love for you
+      </div>
+
+      <div class="signature">
+        — nivaa
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
